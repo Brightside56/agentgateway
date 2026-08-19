@@ -400,6 +400,12 @@ controllerName: example.com/custom-agentgateway
     enabled: false
 `,
 		},
+		{
+			name: "serviceaccount-role-binding",
+			valuesYAML: `serviceAccount:
+  clusterRoleBinding: false
+`,
+		},
 	}
 
 	for _, chart := range charts {

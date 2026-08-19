@@ -14,6 +14,11 @@ fullnameOverride: ""
 serviceAccount:
   # -- Specify whether a service account should be created.
   create: true
+  # -- Bind the service account cluster-wide using a ClusterRoleBinding. When set to false,
+  #    a RoleBinding is created in the release namespace instead. This limits the permissions
+  #    granted by the ClusterRole to namespaced resources within the installation namespace only.
+  #    Cluster-scoped resources (e.g. GatewayClasses, CRDs, Namespaces) will not be accessible.
+  clusterRoleBinding: true
   # -- Add annotations to the service account.
   annotations: {}
   # -- Set the name of the service account to use. If not set and create is true, a name is generated using the fullname template.
